@@ -1,6 +1,7 @@
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
+import { Ionicons } from "@expo/vector-icons";
 import React, { useState } from "react";
 import {
   Alert,
@@ -17,7 +18,6 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
 
 interface TodoItem {
   id: string;
@@ -481,10 +481,7 @@ export default function TodoScreen() {
               {!isEditing ? (
                 <>
                   <Text
-                    style={[
-                      styles.modalTitle,
-                      { color: colors.text, flex: 1 },
-                    ]}
+                    style={[styles.modalTitle, { color: colors.text, flex: 1 }]}
                     numberOfLines={1}
                   >
                     {currentTodoList?.title}
@@ -497,7 +494,8 @@ export default function TodoScreen() {
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() =>
-                      currentTodoList && handleDeleteTodoList(currentTodoList.id)
+                      currentTodoList &&
+                      handleDeleteTodoList(currentTodoList.id)
                     }
                     style={styles.deleteIconButton}
                   >
@@ -514,10 +512,7 @@ export default function TodoScreen() {
               ) : (
                 <>
                   <Text
-                    style={[
-                      styles.modalTitle,
-                      { color: colors.text, flex: 1 },
-                    ]}
+                    style={[styles.modalTitle, { color: colors.text, flex: 1 }]}
                   >
                     Edit Todo List
                   </Text>
@@ -553,92 +548,96 @@ export default function TodoScreen() {
                   style={styles.viewTodoScroll}
                   showsVerticalScrollIndicator={false}
                 >
-              {currentTodoList?.items.length === 0 ? (
-                <Text
-                  style={[
-                    styles.emptyTodoText,
-                    { color: isDark ? "#666" : "#999" },
-                  ]}
-                >
-                  No items in this list
-                </Text>
-              ) : (
-                currentTodoList?.items.map((item) => (
-                  <View
-                    key={item.id}
-                    style={[
-                      styles.viewTodoItem,
-                      {
-                        backgroundColor: isDark ? "#2a2a2a" : "#f5f5f5",
-                        borderColor: isDark ? "#404040" : "#e0e0e0",
-                      },
-                    ]}
-                  >
-                    <TouchableOpacity
-                      style={styles.todoCheckContainer}
-                      onPress={() =>
-                        currentTodoList &&
-                        handleToggleTodoItem(currentTodoList.id, item.id)
-                      }
-                      activeOpacity={0.7}
+                  {currentTodoList?.items.length === 0 ? (
+                    <Text
+                      style={[
+                        styles.emptyTodoText,
+                        { color: isDark ? "#666" : "#999" },
+                      ]}
                     >
+                      No items in this list
+                    </Text>
+                  ) : (
+                    currentTodoList?.items.map((item) => (
                       <View
+                        key={item.id}
                         style={[
-                          styles.checkbox,
+                          styles.viewTodoItem,
                           {
-                            borderColor: item.completed
-                              ? colors.tint
-                              : isDark
-                              ? "#666"
-                              : "#ccc",
-                            backgroundColor: item.completed
-                              ? colors.tint
-                              : "transparent",
+                            backgroundColor: isDark ? "#2a2a2a" : "#f5f5f5",
+                            borderColor: isDark ? "#404040" : "#e0e0e0",
                           },
                         ]}
                       >
-                        {item.completed && (
-                          <IconSymbol
-                            name="checkmark"
-                            size={16}
-                            color="#ffffff"
+                        <TouchableOpacity
+                          style={styles.todoCheckContainer}
+                          onPress={() =>
+                            currentTodoList &&
+                            handleToggleTodoItem(currentTodoList.id, item.id)
+                          }
+                          activeOpacity={0.7}
+                        >
+                          <View
+                            style={[
+                              styles.checkbox,
+                              {
+                                borderColor: item.completed
+                                  ? colors.tint
+                                  : isDark
+                                  ? "#666"
+                                  : "#ccc",
+                                backgroundColor: item.completed
+                                  ? colors.tint
+                                  : "transparent",
+                              },
+                            ]}
+                          >
+                            {item.completed && (
+                              <IconSymbol
+                                name="checkmark"
+                                size={16}
+                                color="#ffffff"
+                              />
+                            )}
+                          </View>
+                          <Text
+                            style={[
+                              styles.viewTodoItemText,
+                              {
+                                color: item.completed
+                                  ? isDark
+                                    ? "#888"
+                                    : "#999"
+                                  : colors.text,
+                                textDecorationLine: item.completed
+                                  ? "line-through"
+                                  : "none",
+                              },
+                            ]}
+                          >
+                            {item.text}
+                          </Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          onPress={() =>
+                            currentTodoList &&
+                            handleDeleteTodoItemFromList(
+                              currentTodoList.id,
+                              item.id
+                            )
+                          }
+                          style={styles.deleteItemButton}
+                        >
+                          <Ionicons
+                            name="trash-outline"
+                            size={18}
+                            color="#ff3b30"
                           />
-                        )}
+                        </TouchableOpacity>
                       </View>
-                      <Text
-                        style={[
-                          styles.viewTodoItemText,
-                          {
-                            color: item.completed
-                              ? isDark
-                                ? "#888"
-                                : "#999"
-                              : colors.text,
-                            textDecorationLine: item.completed
-                              ? "line-through"
-                              : "none",
-                          },
-                        ]}
-                      >
-                        {item.text}
-                      </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                      onPress={() =>
-                        currentTodoList &&
-                        handleDeleteTodoItemFromList(
-                          currentTodoList.id,
-                          item.id
-                        )
-                      }
-                      style={styles.deleteItemButton}
-                    >
-                      <Ionicons name="trash-outline" size={18} color="#ff3b30" />
-                    </TouchableOpacity>
-                  </View>
-                ))
-              )}
-            </ScrollView>
+                    ))
+                  )}
+                </ScrollView>
               </>
             ) : (
               <>
